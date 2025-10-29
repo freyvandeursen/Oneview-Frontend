@@ -39,4 +39,4 @@ jobs:
             docker pull ghcr.io/nilshilmarn/oneview-frontend:latest
             docker stop oneview-frontend || true
             docker rm oneview-frontend || true 
-            docker run -d --name oneview-frontend -p 4173:4173 ghcr.io/nilshilmarn/oneview-frontend:latest
+            docker run -d --name oneview-frontend --network caddy_net -p 4173:4173 ghcr.io/nilshilmarn/oneview-frontend:latest
