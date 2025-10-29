@@ -11,9 +11,10 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src'),
     },
   },
-  preview: {
-    port: 4173,
-    strictPort: true,
-    allowedHosts: ['oneview-frontend', 'localhost', '::1', 'www.vitanioneview.duckdns.org'],
-  },
+preview: {
+  port: 4173,
+  strictPort: true,
+  host: true,       // listen on all interfaces
+  allowedHosts: 'all', // allow any Host
+},
 });
