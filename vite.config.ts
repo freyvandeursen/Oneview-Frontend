@@ -11,4 +11,10 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src'),
     },
   },
+  preview: {
+    port: 4173, // your container port
+    strictPort: true,
+    host: true, // listen on all interfaces
+    allowedHosts: ['www.vitanioneview.duckdns.org', 'localhost', '127.0.0.1'],
+  },
 });
