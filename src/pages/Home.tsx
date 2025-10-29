@@ -12,7 +12,7 @@ function Home() {
         <ModeToggle />
       </ModeToggleWrapper>
       <CenteredContainer>
-        <h1>Vitani OneView! Med løg på</h1>
+        <h1>Vitani OneView</h1>
         <Button onClick={() => setCount((count) => count + 1)}>
           {count === 0 ? 'Click me!' : 'count is ' + count}
         </Button>
