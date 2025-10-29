@@ -42,12 +42,15 @@ jobs:
             # create temporary container to extract dist/
             docker create --name tmp-frontend ghcr.io/nilshilmarn/oneview-frontend:latest
 
-            # make sure host path exists
+            # remove old dist folder if it exist
+            rm -rf ~/oneview-frontend/dist
+
+            # create host path
             mkdir -p ~/oneview-frontend/dist
 
-            # copy dist folder from image
-            docker cp tmp-frontend:/app/dist ~/oneview-frontend/dist
-
+            # copy contents of dist from temporary container
+            docker cp tmp-frontend:/app/dist/. ~/oneview-frontend/dist
+            
             # remove temporary container
             docker rm tmp-frontend
 
