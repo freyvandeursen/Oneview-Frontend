@@ -11,10 +11,4 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src'),
     },
   },
-preview: {
-  port: 4173,
-  strictPort: true,
-  host: true,       // listen on all interfaces
-  allowedHosts: 'all', // allow any Host
-},
 });
