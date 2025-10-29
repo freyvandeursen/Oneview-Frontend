@@ -35,24 +35,33 @@ jobs:
           username: root
           key: ${{ secrets.HETZNER_PRIVATE_KEY }}
           script: |
+            # login to GHCR and pull the latest image
             docker login ghcr.io -u nilshilmarn -p ${{ secrets.TOKEN }}
             docker pull ghcr.io/nilshilmarn/oneview-frontend:latest
+
             # create temporary container to extract dist/
             docker create --name tmp-frontend ghcr.io/nilshilmarn/oneview-frontend:latest
-            # copy dist/ folder from container to server
-            docker cp tmp-frontend:/app/dist /srv/oneview-frontend/dist
+
+            # make sure host path exists
+            mkdir -p ~/oneview-frontend/dist
+
+            # copy dist folder from image
+            docker cp tmp-frontend:/app/dist ~/oneview-frontend/dist
+
             # remove temporary container
             docker rm tmp-frontend
-            # stop old Caddy (if any) and remove container
+
+            # stop and remove old Caddy
             docker stop caddy || true
             docker rm caddy || true
-            # run Caddy with the updated dist/
+
+            # run Caddy serving the static files
             docker run -d \
               --name caddy \
               --network caddy_net \
               -p 80:80 -p 443:443 \
-              -v /srv/oneview-frontend/dist:/srv/oneview-frontend/dist \
-              -v /root/Caddyfile:/etc/caddy/Caddyfile \
-              -v /root/caddy_data:/data \
-              -v /root/caddy_config:/config \
+              -v ~/oneview-frontend/dist:/srv/oneview-frontend/dist \
+              -v ~/oneview-frontend/Caddyfile:/etc/caddy/Caddyfile \
+              -v ~/oneview-frontend/caddy_data:/data \
+              -v ~/oneview-frontend/caddy_config:/config \
               caddy:latest
