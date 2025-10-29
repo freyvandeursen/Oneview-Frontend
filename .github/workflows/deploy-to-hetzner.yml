@@ -35,36 +35,34 @@ jobs:
           username: root
           key: ${{ secrets.HETZNER_PRIVATE_KEY }}
           script: |
-            # login to GHCR and pull the latest image
-            docker login ghcr.io -u nilshilmarn -p ${{ secrets.TOKEN }}
-            docker pull ghcr.io/nilshilmarn/oneview-frontend:latest
-
-            # create temporary container to extract dist/
-            docker create --name tmp-frontend ghcr.io/nilshilmarn/oneview-frontend:latest
-
-            # remove old dist folder if it exist
-            rm -rf ~/oneview-frontend/dist
-
-            # create host path
-            mkdir -p ~/oneview-frontend/dist
-
-            # copy contents of dist from temporary container
-            docker cp tmp-frontend:/app/dist/. ~/oneview-frontend/dist
-            
-            # remove temporary container
-            docker rm tmp-frontend
-
-            # stop and remove old Caddy
-            docker stop caddy || true
-            docker rm caddy || true
-
-            # run Caddy serving the static files
-            docker run -d \
-              --name caddy \
-              --network caddy_net \
-              -p 80:80 -p 443:443 \
-              -v ~/oneview-frontend/dist:/srv/oneview-frontend/dist \
-              -v ~/oneview-frontend/Caddyfile:/etc/caddy/Caddyfile \
-              -v ~/oneview-frontend/caddy_data:/data \
-              -v ~/oneview-frontend/caddy_config:/config \
-              caddy:latest
+              # Login & pull latest image
+              docker login ghcr.io -u nilshilmarn -p ${{ secrets.TOKEN }}
+              docker pull ghcr.io/nilshilmarn/oneview-frontend:latest
+              
+              # Create temporary dist folder
+              rm -rf ~/oneview-frontend/dist_new
+              mkdir -p ~/oneview-frontend/dist_new
+              
+              # Copy latest build from image directly
+              docker run --rm ghcr.io/nilshilmarn/oneview-frontend:latest \
+                tar -C /app -cf - dist | tar -C ~/oneview-frontend/dist_new -xf -
+              
+              # Run new Caddy container with new dist
+              docker run -d \
+                --name caddy_new \
+                --network caddy_net \
+                -p 80:80 -p 443:443 \
+                -v ~/oneview-frontend/dist_new:/srv/oneview-frontend/dist \
+                -v ~/oneview-frontend/Caddyfile:/etc/caddy/Caddyfile \
+                -v ~/oneview-frontend/caddy_data:/data \
+                -v ~/oneview-frontend/caddy_config:/config \
+                caddy:latest
+              
+              # Stop old Caddy (if exists) and rename new container
+              docker stop caddy || true
+              docker rm caddy || true
+              docker rename caddy_new caddy
+              
+              # Replace old dist with new dist
+              rm -rf ~/oneview-frontend/dist
+              mv ~/oneview-frontend/dist_new ~/oneview-frontend/dist
