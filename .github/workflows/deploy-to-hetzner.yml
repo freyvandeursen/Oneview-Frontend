@@ -35,4 +35,8 @@ jobs:
           username: root
           key: ${{ secrets.HETZNER_PRIVATE_KEY }}
           script: |
+            docker login ghcr.io -u nilshilmarn -p ${{ secrets.TOKEN }}
             docker pull ghcr.io/nilshilmarn/oneview-frontend:latest
+            docker stop oneview-frontend || true
+            docker rm oneview-frontend || true 
+            docker run -d --name oneview-frontend -p 4173:4173 ghcr.io/nilshilmarn/oneview-frontend:latest
