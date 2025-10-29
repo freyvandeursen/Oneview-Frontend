@@ -15,6 +15,12 @@ export default defineConfig({
     port: 4173, // your container port
     strictPort: true,
     host: true, // listen on all interfaces
-    allowedHosts: ['www.vitanioneview.duckdns.org', 'localhost', '127.0.0.1'],
+     allowedHosts: [
+    'localhost',
+    '127.0.0.1',
+    '::1',
+    'oneview-frontend', // Docker internal hostname
+    'www.vitanioneview.duckdns.org' // Your public domain
+  ]
   },
 });
