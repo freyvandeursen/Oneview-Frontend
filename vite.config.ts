@@ -11,4 +11,9 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src'),
     },
   },
+  preview: {
+    port: 4173,
+    strictPort: true,
+    allowedHosts: ['oneview-frontend', 'localhost', '::1'],
+  },
 });
