@@ -43,4 +43,8 @@ jobs:
         uses: appleboy/discord-action@v1.2.0
         with:
           webhook_url: ${{ secrets.DISCORD_WEBHOOK_URL }}
-          message: Succesfully deployed frontend to Hetzner :)
+          message: |
+            ✅ Successfully deployed frontend to Hetzner!
+            **Commit:** ${{ github.event.head_commit.message }}
+            **Author:** ${{ github.actor }}
+            🔗 https://github.com/${{ github.repository }}/commit/${{ github.sha }}
