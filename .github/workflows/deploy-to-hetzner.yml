@@ -38,3 +38,9 @@ jobs:
           key: ${{ secrets.HETZNER_PRIVATE_KEY }}
           source: "dist/*"
           target: "/var/www/oneview"
+
+      - name: Notify on discord
+        uses: appleboy/discord-action@v1.2.0
+        with:
+          webhook_url: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          message: Succesfully deployed frontend to Hetzner :)
