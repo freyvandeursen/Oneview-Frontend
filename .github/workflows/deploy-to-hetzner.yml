@@ -25,52 +25,18 @@ jobs:
         run: docker push ghcr.io/nilshilmarn/oneview-frontend:latest
 
   deploy-to-hetzner:
-      needs: update-package
-      runs-on: ubuntu-latest
-      steps:
-        - name: SSH Remote Commands
-          uses: appleboy/ssh-action@v1.2.2
-          with:
-            host: vitanioneview.duckdns.org
-            username: root
-            key: ${{ secrets.HETZNER_PRIVATE_KEY }}
-            script: |
-              # login to GHCR and pull latest image
-              docker login ghcr.io -u nilshilmarn -p ${{ secrets.TOKEN }}
-              docker pull ghcr.io/nilshilmarn/oneview-frontend:latest
-              
-              # create temporary dist folder
-              rm -rf ~/oneview-frontend/dist_new
-              mkdir -p ~/oneview-frontend/dist_new
-              
-              # extract latest dist from image
-              docker run --rm ghcr.io/nilshilmarn/oneview-frontend:latest \
-                tar -C /app -cf - dist | tar -C ~/oneview-frontend/dist_new -xf -
-              
-              # run new Caddy container on different ports first
-              docker run -d \
-                --name caddy_new \
-                --network caddy_net \
-                -p 8080:80 -p 8443:443 \
-                -v ~/oneview-frontend/dist_new:/srv/oneview-frontend/dist \
-                -v ~/oneview-frontend/Caddyfile:/etc/caddy/Caddyfile \
-                -v ~/oneview-frontend/caddy_data:/data \
-                -v ~/oneview-frontend/caddy_config:/config \
-                caddy:latest
-              
-              # wait for new container to be healthy (optional health check)
-              sleep 5
-              
-              # stop old Caddy container
-              docker stop caddy || true
-              docker rm caddy || true
-              
-              # rebind new container to standard ports
-              docker rename caddy_new caddy
-              docker network disconnect bridge caddy || true
-              docker network connect caddy_net caddy
-              docker container update --publish-add 80:80 --publish-add 443:443 caddy
-              
-              # replace old dist folder
-              rm -rf ~/oneview-frontend/dist
-              mv ~/oneview-frontend/dist_new ~/oneview-frontend/dist
+    needs: update-package
+    runs-on: ubuntu-latest
+    steps:
+      - name: SSH Remote Commands
+        uses: appleboy/ssh-action@v1.2.2
+        with:
+          host: vitanioneview.duckdns.org
+          username: root
+          key: ${{ secrets.HETZNER_PRIVATE_KEY }}
+          script: |
+            docker login ghcr.io -u nilshilmarn -p ${{ secrets.TOKEN }}
+            docker pull ghcr.io/nilshilmarn/oneview-frontend:latest
+            docker stop oneview-frontend || true
+            docker rm oneview-frontend || true 
+            docker run -d --name oneview-frontend -p 4173:4173 ghcr.io/nilshilmarn/oneview-frontend:latest
