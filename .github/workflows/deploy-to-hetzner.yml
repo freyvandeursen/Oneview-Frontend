@@ -6,7 +6,7 @@ on:
       - main
 
 jobs:
-  build-artifact:
+  build-and-deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -38,12 +38,3 @@ jobs:
           key: ${{ secrets.HETZNER_PRIVATE_KEY }}
           source: "dist/*"
           target: "/var/www/oneview"
-
-      - name: Reload Caddy
-        uses: appleboy/ssh-action@v1.2.2
-        with:
-          host: vitanioneview.duckdns.org
-          username: root
-          key: ${{ secrets.HETZNER_PRIVATE_KEY }}
-          script: |
-            systemctl reload caddy
