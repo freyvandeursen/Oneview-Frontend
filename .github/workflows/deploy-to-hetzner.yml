@@ -33,7 +33,7 @@ jobs:
       - name: Deploy to Hetzner
         uses: appleboy/scp-action@v0.1.7
         with:
-          host: vitanioneview.duckdns.org
+          host: ${{ secrets.HETZNER_IP }}
           username: root
           key: ${{ secrets.HETZNER_PRIVATE_KEY }}
           source: "dist/*"
