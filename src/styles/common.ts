@@ -13,7 +13,7 @@ export const CenteredContainer = styled.div`
 // just a simple wrapper to snap ModeToggle to top right corner
 // this might be integrated into a navbar or something cool later on
 export const ModeToggleWrapper = styled.div`
-  position: absolute;
+  position: fixed;
   right: 1rem;
   top: 1rem;
 `;
