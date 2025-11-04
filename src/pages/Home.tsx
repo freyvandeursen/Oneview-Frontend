@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import { Button } from '../components/ui/button';
 import { CenteredContainer, ModeToggleWrapper } from '@/styles/common';
 import { ModeToggle } from '@/components/ui/mode-toggle';
+import { Logo } from '@/components/Logo';
 
 function Home() {
   const navigate = useNavigate();
@@ -12,7 +13,7 @@ function Home() {
         <ModeToggle />
       </ModeToggleWrapper>
       <CenteredContainer>
-        <h1>Vitani Oneview</h1>
+        <Logo size={500} />
         <div className="mt-4 flex flex-col gap-4">
           <Button onClick={() => navigate('/newcustomer')}>
             Create New Customer
