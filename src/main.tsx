@@ -8,19 +8,22 @@ import Error404 from './pages/Error404.tsx';
 import Customers from './pages/Customers.tsx';
 import NewCustomer from './pages/NewCustomer.tsx';
 import Login from './pages/Login.tsx';
+import { ApiProvider } from './context/ApiContext.tsx';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ThemeProvider defaultTheme="system" storageKey="vite-ui-theme">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/customers" element={<Customers />} />
-          <Route path="/newcustomer" element={<NewCustomer />} />
-          <Route path="*" element={<Error404 />} />
-          <Route path="/login" element={<Login />} />
-        </Routes>
-      </BrowserRouter>
+      <ApiProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/customers" element={<Customers />} />
+            <Route path="/newcustomer" element={<NewCustomer />} />
+            <Route path="*" element={<Error404 />} />
+            <Route path="/login" element={<Login />} />
+          </Routes>
+        </BrowserRouter>
+      </ApiProvider>
     </ThemeProvider>
   </StrictMode>
 );

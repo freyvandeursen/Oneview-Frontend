@@ -9,14 +9,11 @@ import { Input } from './ui/input';
 import { Card } from './ui/card';
 import { Button } from './ui/button';
 import type { Customer } from '@/models/customer';
-import axios from 'axios';
-
-// Set up API url based on whether or not we are on dev or prod
-const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL,
-});
+import { useApi } from '@/context/ApiContext';
 
 function NewCustomerForm() {
+  const api = useApi();
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
