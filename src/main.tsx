@@ -5,6 +5,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { ThemeProvider } from '@/components/ui/theme-provider';
 import Home from './pages/Home.tsx';
 import Error404 from './pages/Error404.tsx';
+import Customers from './pages/Customers.tsx';
 import NewCustomer from './pages/NewCustomer.tsx';
 import Login from './pages/Login.tsx';
 
@@ -14,6 +15,7 @@ createRoot(document.getElementById('root')!).render(
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/customers" element={<Customers />} />
           <Route path="/newcustomer" element={<NewCustomer />} />
           <Route path="*" element={<Error404 />} />
           <Route path="/login" element={<Login />} />
