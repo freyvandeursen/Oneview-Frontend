@@ -1,9 +1,25 @@
 import { CenteredContainer, ModeToggleWrapper } from '@/styles/common';
 import { ModeToggle } from '@/components/ui/mode-toggle';
 import { AllCustomersTable } from '@/components/customersTable/all-customers-table';
-import { customers } from '@/models/customer';
+import { useEffect, useState } from 'react';
+import type { Customer } from '@/models/customer';
+import api from '@/api/api';
 
 function Customers() {
+  const [customers, setCustomers] = useState<Customer[]>([]);
+
+  useEffect(() => {
+    async function fetchCustomers() {
+      try {
+        const res = await api.get('/customer');
+        setCustomers(res.data);
+      } catch (err) {
+        console.error('Failed to fetch customers', err);
+      }
+    }
+
+    fetchCustomers();
+  }, []);
   return (
     <>
       <ModeToggleWrapper>
