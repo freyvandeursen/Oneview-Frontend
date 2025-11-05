@@ -6,7 +6,7 @@ export const Logo = ({ size }: LogoProps) => {
   return (
     <div>
       <img
-        src={'../../public/svglogo.svg'}
+        src={'/svglogo.svg'}
         alt="Logo"
         style={{ width: size, height: size }}
       />
