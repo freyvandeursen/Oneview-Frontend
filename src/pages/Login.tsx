@@ -7,6 +7,8 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AlertCircleIcon } from 'lucide-react';
 import { Logo } from '@/components/Logo';
+import api from '@/api/api';
+import { AxiosError } from 'axios';
 
 export default function Login() {
   const [username, setUsername] = useState('');
@@ -26,18 +28,28 @@ export default function Login() {
     setLoading(true);
 
     try {
-      //udskift med fetches når backenden er der
-      await new Promise((res) => setTimeout(res, 1000));
+      const response = await api.post('/Login', {
+        username,
+        password,
+      });
 
-      if (username === 'admin' && password === 'admin') {
-        setTimeout(() => navigate('/customers'), 1000);
-      } else {
+      sessionStorage.setItem('token', response.data.token);
+      navigate('/customers');
+    } catch (error) {
+      const err = error as AxiosError;
+
+      if (err.response?.status === 401) {
         setError('Invalid username or password.');
-        setLoading(false);
+      } else {
+        setError('An unexpected error occurred.');
       }
-    } catch (err) {
-      setError('kigger lige på det');
-      setLoading(false);
+    }
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      handleLogin();
     }
   };
 
@@ -54,6 +66,7 @@ export default function Login() {
           value={username}
           onChange={(e) => setUsername(e.target.value)}
           className="w-64"
+          onKeyDown={handleKeyDown}
         />
         <Input
           type="password"
@@ -61,13 +74,14 @@ export default function Login() {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           className="w-64"
+          onKeyDown={handleKeyDown}
         />
         <Button variant="outline" onClick={handleLogin} disabled={loading}>
           {loading ? 'Logging in...' : 'log in'}
         </Button>
-        <div className="h-16 w-64 mb-3">
+        <div className="h-16 mb-3 flex justify-center items-center relative">
           {error && (
-            <Alert variant="destructive" className="w-64 absolute">
+            <Alert variant="destructive">
               <AlertCircleIcon className="h-4 w-4" />
               <AlertTitle>{error}</AlertTitle>
             </Alert>
