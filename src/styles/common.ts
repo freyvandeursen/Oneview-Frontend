@@ -6,7 +6,7 @@ export const CenteredContainer = styled.div`
   justify-content: center;
   align-items: center;
   text-align: center;
-  height: 80vh;
+  height: 90vh;
   gap: 1rem;
 `;
 

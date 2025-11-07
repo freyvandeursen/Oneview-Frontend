@@ -9,12 +9,14 @@ import Customers from './pages/Customers.tsx';
 import NewCustomer from './pages/NewCustomer.tsx';
 import Login from './pages/Login.tsx';
 import { ApiProvider } from './context/ApiContext.tsx';
+import { Toaster } from './components/ui/sonner.tsx';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ThemeProvider defaultTheme="system" storageKey="vite-ui-theme">
       <ApiProvider>
         <BrowserRouter>
+          <Toaster />
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/customers" element={<Customers />} />

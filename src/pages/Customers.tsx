@@ -3,9 +3,10 @@ import { ModeToggle } from '@/components/ui/mode-toggle';
 import { AllCustomersTable } from '@/components/customersTable/all-customers-table';
 import { useEffect, useState } from 'react';
 import type { Customer } from '@/models/customer';
-import api from '@/api/api';
+import { useApi } from '@/context/ApiContext';
 
 function Customers() {
+  const api = useApi();
   const [customers, setCustomers] = useState<Customer[]>([]);
 
   useEffect(() => {
