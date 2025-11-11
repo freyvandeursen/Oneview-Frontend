@@ -10,6 +10,7 @@ import NewCustomer from './pages/NewCustomer.tsx';
 import Login from './pages/Login.tsx';
 import { ApiProvider } from './context/ApiContext.tsx';
 import { Toaster } from './components/ui/sonner.tsx';
+import CustomerDetails from './pages/CustomerDetails.tsx';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -20,6 +21,10 @@ createRoot(document.getElementById('root')!).render(
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/customers" element={<Customers />} />
+            <Route
+              path="/customers/:customerId"
+              element={<CustomerDetails />}
+            />
             <Route path="/newcustomer" element={<NewCustomer />} />
             <Route path="*" element={<Error404 />} />
             <Route path="/login" element={<Login />} />

@@ -1,5 +1,6 @@
 import * as React from 'react';
 import type { Customer } from '../../models/customer.ts';
+import { useNavigate } from 'react-router-dom';
 
 import type { VisibilityState, SortingState } from '@tanstack/react-table';
 import {
@@ -23,20 +24,18 @@ import { Card, CardContent } from '@/components/ui/card';
 
 import { DataTableViewOptions } from './data-table-view-options';
 import { DataTablePagination } from './data-table-pagination';
-import { columns } from './columns';
+import { columns } from './all-customers-columns';
 import SearchInput from './searchInput.tsx';
 
 export function AllCustomersTable({ data }: { data: Customer[] }) {
+  const navigate = useNavigate();
   const [sorting, setSorting] = React.useState<SortingState>([]);
-
   const [globalFilter, setGlobalFilter] = React.useState<any>([]);
-
   const [columnVisibility, setColumnVisibility] =
     React.useState<VisibilityState>({
       customerId: false, // Hide ID column by default
       deactivationDate: false, // Hide column by default
     });
-
   const table = useReactTable({
     data,
     columns,
@@ -90,6 +89,12 @@ export function AllCustomersTable({ data }: { data: Customer[] }) {
                     <TableRow
                       key={row.id}
                       data-state={row.getIsSelected() && 'selected'}
+                      className="cursor-pointer hover:bg-muted"
+                      onClick={() =>
+                        navigate(`/customers/${row.original.customerId}`, {
+                          state: { customer: row.original }, // <-- we pass the entire customer object along to avoid re-fetching
+                        })
+                      }
                     >
                       {row.getVisibleCells().map((cell) => (
                         <TableCell key={cell.id}>

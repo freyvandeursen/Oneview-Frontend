@@ -1,6 +1,6 @@
 import { CenteredContainer, ModeToggleWrapper } from '@/styles/common';
 import { ModeToggle } from '@/components/ui/mode-toggle';
-import { AllCustomersTable } from '@/components/customersTable/all-customers-table';
+import { AllCustomersTable } from '@/components/dataTables/all-customers-table';
 import { useEffect, useState } from 'react';
 import type { Customer } from '@/models/customer';
 import { useApi } from '@/context/ApiContext';
