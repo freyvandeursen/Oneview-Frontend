@@ -11,6 +11,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { DataTableColumnHeader } from './data-table-column-header';
+import '@tanstack/react-table';
 
 const CellDiv = styled.div`
   text-align: left;
@@ -129,8 +130,9 @@ export const columns: ColumnDef<Customer>[] = [
         <DataTableColumnHeader column={column} title="" />
       </div>
     ),
-    cell: ({ row }) => {
+    cell: ({ row, table }) => {
       const customer = row.original;
+      const onDelete = table.options.meta?.onDeleteCustomer;
       return (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -152,7 +154,15 @@ export const columns: ColumnDef<Customer>[] = [
             <DropdownMenuItem>View customer</DropdownMenuItem>
             <DropdownMenuItem>Edit customer details</DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>Delete customer</DropdownMenuItem>
+            <DropdownMenuItem
+              onClick={() => {
+                if (confirm(`Delete ${customer.name}?`)) {
+                  onDelete?.(customer.customerId!);
+                }
+              }}
+            >
+              Delete customer
+            </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       );

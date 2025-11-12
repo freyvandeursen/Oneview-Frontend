@@ -6,6 +6,7 @@ import type {
   SortingState,
   ColumnDef,
 } from '@tanstack/react-table';
+
 import {
   flexRender,
   getCoreRowModel,
@@ -36,6 +37,7 @@ interface DataTableProps<TData, TValue> {
   loading: boolean;
   error: string;
   height: number;
+  onDeleteCustomer?: (customerId: string) => void | Promise<void>;
 }
 
 export function DataTable<TData, TValue>({
@@ -43,6 +45,7 @@ export function DataTable<TData, TValue>({
   columns,
   loading,
   error,
+  onDeleteCustomer,
 }: DataTableProps<TData, TValue>) {
   const navigate = useNavigate();
   const [sorting, setSorting] = React.useState<SortingState>([]);
@@ -68,6 +71,9 @@ export function DataTable<TData, TValue>({
       columnVisibility,
     },
     onGlobalFilterChange: setGlobalFilter,
+    meta: {
+      onDeleteCustomer,
+    },
   });
 
   return (

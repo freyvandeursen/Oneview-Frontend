@@ -12,6 +12,28 @@ function Customers() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
+  function handleDeleteCustomer(customerId: string) {
+    console.log(`Deleteing ${customerId}`);
+
+    async function deleteCustomer(customerId: string) {
+      try {
+        const date = new Date().toISOString().split('T')[0];
+        const res = await api.delete(`customer/${customerId}/${date}`);
+
+        console.log(
+          `Deleted customer ${customerId} at ${date} with status ${res.status}`
+        );
+
+        setCustomers((prev) => prev.filter((c) => c.customerId !== customerId));
+      } catch (err) {
+        console.log(`Failed to delete customer. ${err}`);
+        alert(`Failed to delete customer with customer id: ${customerId}`);
+      }
+    }
+
+    deleteCustomer(customerId);
+  }
+
   useEffect(() => {
     const fetchCustomersWithRetry = async (retries = 3, delay = 1000) => {
       setLoading(true);
@@ -48,7 +70,14 @@ function Customers() {
       </ModeToggleWrapper>
       <CenteredContainer>
         <h1>All Customers</h1>
-        <DataTable data={customers} columns={columns} height={532} loading={loading} error={error} />
+        <DataTable
+          data={customers}
+          columns={columns}
+          height={532}
+          loading={loading}
+          error={error}
+          onDeleteCustomer={handleDeleteCustomer}
+        />
       </CenteredContainer>
     </>
   );
