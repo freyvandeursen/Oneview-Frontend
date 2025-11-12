@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Alert, AlertTitle } from '@/components/ui/alert';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { AlertCircleIcon } from 'lucide-react';
+import { AlertCircleIcon, Loader2 } from 'lucide-react';
 import { Logo } from '@/components/Logo';
 import api from '@/api/api';
 import { AxiosError } from 'axios';
@@ -27,23 +27,27 @@ export default function Login() {
 
     setLoading(true);
 
-    try {
-      const response = await api.post('/Login', {
-        username,
-        password,
-      });
+    setTimeout(async () => {
+      try {
+        const response = await api.post('/Login', {
+          username,
+          password,
+        });
 
-      sessionStorage.setItem('token', response.data.token);
-      navigate('/customers');
-    } catch (error) {
-      const err = error as AxiosError;
+        sessionStorage.setItem('token', response.data.token);
+        navigate('/customers');
+      } catch (error) {
+        const err = error as AxiosError;
 
-      if (err.response?.status === 401) {
-        setError('Invalid username or password.');
-      } else {
-        setError('An unexpected error occurred.');
+        if (err.response?.status === 400) {
+          setError('Invalid username or password.');
+          setLoading(false);
+        } else {
+          setError('An unexpected error occurred.');
+          setLoading(false);
+        }
       }
-    }
+    }, 1000);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -77,7 +81,14 @@ export default function Login() {
           onKeyDown={handleKeyDown}
         />
         <Button variant="outline" onClick={handleLogin} disabled={loading}>
-          {loading ? 'Logging in...' : 'log in'}
+          {loading ? (
+            <>
+              Logging in...
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+            </>
+          ) : (
+            'Log in'
+          )}
         </Button>
         <div className="h-16 mb-3 flex justify-center items-center relative">
           {error && (
