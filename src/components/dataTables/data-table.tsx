@@ -28,33 +28,24 @@ import { Card, CardContent } from '@/components/ui/card';
 import { DataTableViewOptions } from './data-table-view-options';
 import { DataTablePagination } from './data-table-pagination';
 import SearchInput from './searchInput.tsx';
-import type { Customer } from '@/models/customer.ts';
+import { Loader2 } from 'lucide-react';
 
 interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[];
   data: TData[];
+  loading: boolean;
+  error: string;
   height: number;
 }
 
 export function DataTable<TData, TValue>({
-  columns,
   data,
-  height,
+  columns,
+  loading,
+  error,
 }: DataTableProps<TData, TValue>) {
   const navigate = useNavigate();
-  const defaultSorting: SortingState = [];
-
-  if (
-    columns.some(
-      (col) =>
-        ('accessorKey' in col && col.accessorKey === 'lastModified') ||
-        ('id' in col && col.id === 'lastModified')
-    )
-  ) {
-    defaultSorting.push({ id: 'lastModified', desc: true });
-  }
-
-  const [sorting, setSorting] = React.useState<SortingState>(defaultSorting);
+  const [sorting, setSorting] = React.useState<SortingState>([]);
   const [globalFilter, setGlobalFilter] = React.useState<any>([]);
   const [columnVisibility, setColumnVisibility] =
     React.useState<VisibilityState>({
@@ -80,17 +71,15 @@ export function DataTable<TData, TValue>({
   });
 
   return (
-    <Card className="shadow-md">
+    <Card>
       <CardContent>
         <div className="space-y-4 items-center">
           <div className="flex items-center pb-1">
             <SearchInput table={table} />
             <DataTableViewOptions table={table} />
           </div>
-          <div
-            className="overflow-hidden rounded-md border"
-            style={{ height: `${height}px` }}
-          >
+          {/* We can adjust width as we want, but height 133 fits 10 rows exactly, so that table doesnt scale down when we open a page with less than 10 rows */}
+          <div className="overflow-hidden rounded-md border h-133">
             <Table className="">
               <TableHeader>
                 {table.getHeaderGroups().map((headerGroup) => (
@@ -118,7 +107,9 @@ export function DataTable<TData, TValue>({
                       data-state={row.getIsSelected() && 'selected'}
                       className="cursor-pointer hover:bg-muted"
                       onClick={() => {
-                        const customer = row.original as unknown as Customer;
+                        const customer = row.original as {
+                          customerId?: string;
+                        };
                         if (customer.customerId) {
                           navigate(`/customers/${customer.customerId}`, {
                             state: { customer },
@@ -142,7 +133,16 @@ export function DataTable<TData, TValue>({
                       colSpan={columns.length}
                       className="h-24 text-center"
                     >
-                      No results.
+                      {loading ? (
+                        <div className="flex items-center justify-center gap-2 text-muted-foreground">
+                          <Loader2 className="h-5 w-5 animate-spin" />
+                          <span>Loading...</span>
+                        </div>
+                      ) : error ? (
+                        <span className="text-destructive">{error}</span>
+                      ) : (
+                        <span>No results.</span>
+                      )}
                     </TableCell>
                   </TableRow>
                 )}

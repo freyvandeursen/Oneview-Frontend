@@ -3,8 +3,12 @@ import { DataTable } from './dataTables/data-table';
 import { columns } from './dataTables/context-columns';
 import { Card } from './ui/card';
 import { Button } from './ui/button';
+import { useState } from 'react';
 
 export function CustomerContext() {
+  const [loading, _setLoading] = useState(false);
+  const [error, _setError] = useState('');
+
   return (
     <div className="flex-3 flex flex-col gap-2">
       <Card className="flex-1 shadow-md flex items-center justify-center">
@@ -20,7 +24,13 @@ export function CustomerContext() {
         </p>
       </Card>
       <div className="mt-2">
-        <DataTable data={mockFiles} columns={columns} height={572} />
+        <DataTable
+          data={mockFiles}
+          columns={columns}
+          height={572}
+          loading={loading}
+          error={error}
+        />
       </div>
     </div>
   );
