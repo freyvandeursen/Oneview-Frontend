@@ -3,6 +3,7 @@ import type { ColumnDef } from '@tanstack/react-table';
 import { MoreHorizontal } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import styled from 'styled-components';
+import { useNavigate } from 'react-router-dom';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -131,31 +132,64 @@ export const columns: ColumnDef<Customer>[] = [
       </div>
     ),
     cell: ({ row, table }) => {
+      const navigate = useNavigate();
       const customer = row.original;
       const onDelete = table.options.meta?.onDeleteCustomer;
+
+      const handleClick = (e: React.MouseEvent) => {
+        e.stopPropagation(); // Prevent the row's onClick from firing
+      };
+
       return (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" className="h-8 w-8 p-0 -translate-x-5">
+            <Button
+              variant="outline"
+              className="h-8 w-8 p-0 -translate-x-5 focus-border:transparent"
+              onClick={handleClick}
+              onMouseDown={handleClick}
+            >
               <MoreHorizontal className="h-4 w-4" />
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
+          <DropdownMenuContent align="end" onClick={handleClick}>
             {customer.customerId != null && (
               <DropdownMenuItem
-                onClick={() =>
-                  navigator.clipboard.writeText(customer.customerId!)
-                }
+                onClick={(e) => {
+                  e.stopPropagation();
+                  navigator.clipboard.writeText(customer.customerId!);
+                }}
               >
                 Copy customer ID
               </DropdownMenuItem>
             )}
             <DropdownMenuSeparator />
-            <DropdownMenuItem>View customer</DropdownMenuItem>
-            <DropdownMenuItem>Edit customer details</DropdownMenuItem>
+            <DropdownMenuItem
+              onClick={(e) => {
+                e.stopPropagation();
+                const customer = row.original as {
+                  customerId?: string;
+                };
+                if (customer.customerId) {
+                  navigate(`/customers/${customer.customerId}`, {
+                    state: { customer },
+                  });
+                }
+              }}
+            >
+              View customer
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              onClick={(e) => {
+                e.stopPropagation();
+              }}
+            >
+              Edit customer details
+            </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem
-              onClick={() => {
+              onClick={(e) => {
+                e.stopPropagation();
                 if (confirm(`Delete ${customer.name}?`)) {
                   onDelete?.(customer.customerId!);
                 }

@@ -16,7 +16,7 @@ export function ModeToggle() {
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button
-          className="focus:outline-none"
+          className="focus:outline-none focus-border:transparent"
           tabIndex={-1}
           variant="outline"
           size="icon"
