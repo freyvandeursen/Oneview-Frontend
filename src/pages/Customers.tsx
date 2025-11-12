@@ -1,9 +1,10 @@
 import { CenteredContainer, ModeToggleWrapper } from '@/styles/common';
 import { ModeToggle } from '@/components/ui/mode-toggle';
-import { AllCustomersTable } from '@/components/dataTables/all-customers-table';
+import { DataTable } from '@/components/dataTables/data-table';
 import { useEffect, useState } from 'react';
 import type { Customer } from '@/models/customer';
 import { useApi } from '@/context/ApiContext';
+import { columns } from '@/components/dataTables/all-customers-columns';
 
 function Customers() {
   const api = useApi();
@@ -28,7 +29,7 @@ function Customers() {
       </ModeToggleWrapper>
       <CenteredContainer>
         <h1>All Customers</h1>
-        <AllCustomersTable data={customers} />
+        <DataTable data={customers} columns={columns} height={532} />
       </CenteredContainer>
     </>
   );

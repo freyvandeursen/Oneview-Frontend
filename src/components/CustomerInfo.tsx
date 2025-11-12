@@ -32,12 +32,10 @@ export function CustomerInfo({ customer }: CustomerInfoProps) {
   return (
     <Card className="flex-1 shadow-md">
       <CardContent className="flex flex-col justify-between h-full space-y-4">
-        <div className="space-y-4 border-b border-muted/50 pb-4">
+        <div className="space-y-4 border-b border-muted pb-4">
           {/* Header */}
           <div className="flex justify-center items-center gap-4">
-            <span className="px-6 py-3 rounded-xl bg-primary/5 text-primary font-semibold text-xl">
-              {customer.name}
-            </span>
+            <span className="font-semibold text-xl">{customer.name}</span>
           </div>
 
           {/* Customer Info */}
@@ -58,13 +56,11 @@ export function CustomerInfo({ customer }: CustomerInfoProps) {
 
         {/* Middle Section - What do we want here? */}
         <div>
-          <p className="text-sm text-muted-foreground">
-            What the hell goes here?
-          </p>
+          <p className="text-sm text-muted-foreground">What goes here?</p>
         </div>
 
         {/* Contacts Section */}
-        <div className="pt-4 border-t border-muted/50 space-y-2">
+        <div className="pt-4 border-t border-muted space-y-2">
           <div className="space-y-1">
             {dummyContacts.map((contact) => (
               <div

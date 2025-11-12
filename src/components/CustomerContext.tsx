@@ -1,14 +1,27 @@
-import { Card, CardContent } from '@/components/ui/card';
+import { mockFiles } from '@/models/s3file';
+import { DataTable } from './dataTables/data-table';
+import { columns } from './dataTables/context-columns';
+import { Card } from './ui/card';
+import { Button } from './ui/button';
 
 export function CustomerContext() {
   return (
-    <Card className="flex-3 shadow-md">
-      <CardContent className="space-y-2">
-        <h2 className="text-lg font-medium">Customer Context</h2>
+    <div className="flex-3 flex flex-col gap-2">
+      <Card className="flex-1 shadow-md flex items-center justify-center">
+        <p className="text-sm text-muted-foreground">What goes here?</p>
+        <div className="flex gap-4">
+          <Button variant={'outline'}>Something Customer</Button>
+          <Button variant={'outline'}>Edit Customer</Button>
+          <Button variant={'destructive'}>Delete Customer</Button>
+        </div>
+        <p className="text-sm text-muted-foreground">KPI?</p>
         <p className="text-sm text-muted-foreground">
-          Table of customers context entities goes here
+          Number of context items for this customer: {mockFiles.length}
         </p>
-      </CardContent>
-    </Card>
+      </Card>
+      <div className="mt-2">
+        <DataTable data={mockFiles} columns={columns} height={572} />
+      </div>
+    </div>
   );
 }
