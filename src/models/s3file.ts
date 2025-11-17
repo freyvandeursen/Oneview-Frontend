@@ -20,21 +20,25 @@ export const mockFiles: Context<S3File>[] = [
     },
     labels: [
       {
+        id: 0,
         name: 'Label 1',
         description: 'Short description for label 1',
         value: 'Label value',
       },
       {
+        id: 1,
         name: 'Label 2',
         description: 'Short description for label 2',
         value: null,
       },
       {
+        id: 2,
         name: 'Label 3',
         description: null,
         value: null,
       },
       {
+        id: 3,
         name: 'Label 4',
         description: null,
         value: null,
@@ -54,6 +58,7 @@ export const mockFiles: Context<S3File>[] = [
     },
     labels: [
       {
+        id: 4,
         name: 'A very very very long long long label name',
         description: null,
         value: null,
@@ -73,11 +78,13 @@ export const mockFiles: Context<S3File>[] = [
     },
     labels: [
       {
+        id: 5,
         name: 'Contract',
         description: 'Standard conditions',
         value: 'iVitos | 2025',
       },
       {
+        id: 6,
         name: 'SLA',
         description: 'Service Level agreement',
         value: 'Plus',
@@ -97,16 +104,19 @@ export const mockFiles: Context<S3File>[] = [
     },
     labels: [
       {
+        id: 7,
         name: 'Owner',
         description: 'Who owns this file.',
         value: 'Jane Doe',
       },
       {
+        id: 8,
         name: 'Version',
         description: 'Version info',
         value: '10 X',
       },
       {
+        id: 9,
         name: 'Status',
         description: 'Open, In Progress, Pending, Done',
         value: 'In Progress',
