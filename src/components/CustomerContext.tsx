@@ -4,8 +4,13 @@ import { columns } from './dataTables/context-columns';
 import { Card } from './ui/card';
 import { Button } from './ui/button';
 import { useState } from 'react';
+import { CustomerLabels } from './CustomerLabels';
 
-export function CustomerContext() {
+export function CustomerContext({
+  customerId,
+}: {
+  customerId: string | undefined;
+}) {
   const [loading, _setLoading] = useState(false);
   const [error, _setError] = useState('');
 
@@ -14,7 +19,7 @@ export function CustomerContext() {
       <Card className="flex-1 shadow-md flex items-center justify-center">
         <p className="text-sm text-muted-foreground">What goes here?</p>
         <div className="flex gap-4">
-          <Button variant={'outline'}>Something Customer</Button>
+          <CustomerLabels customerId={customerId} />
           <Button variant={'outline'}>Edit Customer</Button>
           <Button variant={'destructive'}>Delete Customer</Button>
         </div>

@@ -5,6 +5,8 @@ import { ContextDisplay } from '../ContextDisplay';
 import type { AnyContext } from '@/models/context';
 import { getContextSearchableValue } from '@/utils/contextHelpers';
 import { LabelDisplay } from '../LabelDisplay';
+import { useState } from 'react';
+import { toast } from 'sonner';
 
 const CellDiv = styled.div`
   text-align: left;
@@ -75,9 +77,25 @@ export const columns: ColumnDef<AnyContext>[] = [
     header: ({ column }) => (
       <DataTableColumnHeader column={column} title="Labels" />
     ),
-    cell: ({ row }) => (
-      <LabelDisplay labels={row.original.labels} maxWidth={250} />
-    ),
+    cell: ({ row }) => {
+      const ctx = row.original;
+
+      const [labels, setLabels] = useState(ctx.labels ?? []);
+
+      return (
+        <LabelDisplay
+          labels={labels}
+          maxWidth={250}
+          onUpdateLabel={async (updatedLabel) => {
+            const updated = labels.map((l) =>
+              l.id === updatedLabel.id ? updatedLabel : l
+            );
+            setLabels(updated);
+            toast.message('Succesfully updated label value');
+          }}
+        />
+      );
+    },
   },
 
   // Context display column, searchable/sortable by name/title

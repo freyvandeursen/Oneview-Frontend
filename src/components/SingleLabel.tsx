@@ -7,29 +7,48 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from './ui/tooltip';
+import { useState } from 'react';
+import { EditLabelDialog } from './edit-label-dialog';
 
 interface SingleLabelProps {
   label: Label;
+  onLabelChange?: (updated: Label) => void;
 }
 
-export function SingleLabel({ label }: SingleLabelProps) {
-  return (
-    <TooltipProvider delayDuration={300}>
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <LabelBadge variant="outline">
-            {label.name}
-            {label.value ? `: ${label.value}` : ''}
-          </LabelBadge>
-        </TooltipTrigger>
+export function SingleLabel({ label, onLabelChange }: SingleLabelProps) {
+  const [showDialog, setShowDialog] = useState(false);
 
-        {label.description && (
-          <TooltipContent side="top" className="text-sm">
-            {label.description}
-          </TooltipContent>
-        )}
-      </Tooltip>
-    </TooltipProvider>
+  return (
+    <>
+      <TooltipProvider delayDuration={300}>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <LabelBadge variant="outline" onClick={() => setShowDialog(true)}>
+              {label.name}
+              {label.value ? `: ${label.value}` : ''}
+            </LabelBadge>
+          </TooltipTrigger>
+
+          {label.description && (
+            <TooltipContent side="top" className="text-sm">
+              {label.description}
+            </TooltipContent>
+          )}
+        </Tooltip>
+      </TooltipProvider>
+
+      <EditLabelDialog
+        open={showDialog}
+        onClose={() => setShowDialog(false)}
+        initialValue={label.value!}
+        onSave={(newValue) => {
+          onLabelChange?.({
+            ...label,
+            value: newValue,
+          });
+        }}
+      />
+    </>
   );
 }
 

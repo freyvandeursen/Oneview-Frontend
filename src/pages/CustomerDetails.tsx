@@ -46,7 +46,7 @@ export default function CustomerDetails() {
       <CenteredContainer>
         <div className="flex w-full gap-4 pt-8 h-full">
           <CustomerInfo customer={customer} />
-          <CustomerContext />
+          <CustomerContext customerId={customerId} />
         </div>
       </CenteredContainer>
     </>

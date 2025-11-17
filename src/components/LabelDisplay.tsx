@@ -11,11 +11,16 @@ import {
 } from './ui/dropdown-menu';
 
 interface LabelDisplayProps {
-  labels: Label[] | null;
+  labels: Label[];
   maxWidth?: number; // e.g. 250, 300, 400
+  onUpdateLabel?: (updated: Label) => void;
 }
 
-export function LabelDisplay({ labels, maxWidth = 300 }: LabelDisplayProps) {
+export function LabelDisplay({
+  labels,
+  maxWidth = 300,
+  onUpdateLabel,
+}: LabelDisplayProps) {
   const [visibleCount, setVisibleCount] = useState(labels?.length ?? 0);
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -59,7 +64,7 @@ export function LabelDisplay({ labels, maxWidth = 300 }: LabelDisplayProps) {
       {/* Visible labels */}
       <LabelRow>
         {visible.map((label, i) => (
-          <SingleLabel key={i} label={label} />
+          <SingleLabel key={i} label={label} onLabelChange={onUpdateLabel} />
         ))}
 
         {/* Overflow dropdown */}
@@ -71,7 +76,7 @@ export function LabelDisplay({ labels, maxWidth = 300 }: LabelDisplayProps) {
             <DropdownMenuContent>
               {overflow.map((label, i) => (
                 <DropdownMenuItem key={i} asChild>
-                  <SingleLabel label={label} />
+                  <SingleLabel label={label} onLabelChange={onUpdateLabel} />
                 </DropdownMenuItem>
               ))}
             </DropdownMenuContent>
