@@ -13,11 +13,9 @@ const FileDisplay: React.FC<FileDisplayProps> = ({ file }) => (
   <FileButton variant="outline">
     <FileLeft>
       {fileIconParser(file.type ?? '', 'orange')}
-      <FileName>{file.name.split('.')[0]}</FileName>
+      {/* <FileName>{file.name}</FileName> */}
     </FileLeft>
-    <FileBadge variant="outline">
-      {file.type?.split('/')[1]?.toUpperCase() ?? 'UNKNOWN'}
-    </FileBadge>
+    <FileBadge variant="outline">{file.type}</FileBadge>
   </FileButton>
 );
 
@@ -27,7 +25,6 @@ const FileButton = styled(Button)`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 400px;
   padding: 0.5rem 1rem;
   cursor: pointer;
   overflow: hidden;
@@ -40,13 +37,13 @@ const FileLeft = styled.div`
   min-width: 0;
 `;
 
-const FileName = styled.p`
-  margin: 0;
-  font-weight: 500;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-`;
+// const FileName = styled.p`
+//   margin: 0;
+//   font-weight: 500;
+//   white-space: nowrap;
+//   overflow: hidden;
+//   text-overflow: ellipsis;
+// `;
 
 const FileBadge = styled(Badge)`
   font-size: 0.65rem;

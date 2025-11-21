@@ -77,6 +77,7 @@ function Customers() {
           loading={loading}
           error={error}
           onDeleteCustomer={handleDeleteCustomer}
+          api={api}
         />
       </CenteredContainer>
     </>

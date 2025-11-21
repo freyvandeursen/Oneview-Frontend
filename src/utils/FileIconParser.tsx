@@ -73,6 +73,7 @@ export default function fileIconParser(
     case 'application/x-rar-compressed':
     case 'application/x-7z-compressed':
     case 'application/x-tar':
+    case '.zip':
       return <FileArchive {...iconProps} />;
 
     // Code / JSON / Config
@@ -84,6 +85,7 @@ export default function fileIconParser(
     case 'text/html':
     case 'text/css':
     case 'application/x-sh':
+    case '.xlsx':
       return <FileCode {...iconProps} />;
 
     // Keys / Certificates

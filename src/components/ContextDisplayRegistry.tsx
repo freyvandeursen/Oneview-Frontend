@@ -11,7 +11,7 @@ type ContextDisplayRegistry = {
 };
 
 export const contextDisplays: ContextDisplayRegistry = {
-  file: ({ data }) => <FileDisplay file={data as S3File} />,
+  File: ({ data }) => <FileDisplay file={data as S3File} />,
   // freshdesk: ({ data }) => <FreshdeskDisplay freshdesk={data} />,
   // keepersecurity: ({ data }) => <KeepersecurityDisplay keepersecurity={data} />,
 };

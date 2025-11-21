@@ -1,10 +1,13 @@
-import { mockFiles } from '@/models/s3file';
 import { DataTable } from './dataTables/data-table';
 import { columns } from './dataTables/context-columns';
 import { Card } from './ui/card';
 import { Button } from './ui/button';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { CustomerLabels } from './CustomerLabels';
+import { useApi } from '@/context/ApiContext';
+import { toast } from 'sonner';
+import type { Context } from '@/models/context';
+import type { S3File } from '@/models/s3file';
 
 export function CustomerContext({
   customerId,
@@ -13,6 +16,36 @@ export function CustomerContext({
 }) {
   const [loading, _setLoading] = useState(false);
   const [error, _setError] = useState('');
+
+  const [contexts, setContexts] = useState<Context<S3File>[]>([]);
+  const api = useApi();
+
+  useEffect(() => {
+    if (!customerId) return;
+    api
+      .get(`/Context/${customerId}`)
+      .then((res) => {
+        const mapped = res.data.map((ctx: any) => ({
+          name: ctx.name,
+          type: ctx.contextType?.typeName,
+          typeDescription: ctx.contextType?.description,
+          labels: ctx.labels ?? [],
+          context: ctx.contextData ?? [],
+          createdAt: ctx.createdAt,
+          lastModified: ctx.lastUpdated,
+          referenceLink: ctx.referenceLink,
+          data: {
+            name: ctx.name,
+            url: ctx.referenceLink,
+            type: ctx.contextData?.[0]?.value,
+          },
+        }));
+        setContexts(mapped);
+      })
+      .catch(() =>
+        toast.error(`Failed to fetch contexts for customer ${customerId}`)
+      );
+  }, [customerId, api]);
 
   return (
     <div className="flex-3 flex flex-col gap-2">
@@ -25,16 +58,17 @@ export function CustomerContext({
         </div>
         <p className="text-sm text-muted-foreground">KPI?</p>
         <p className="text-sm text-muted-foreground">
-          Number of context items for this customer: {mockFiles.length}
+          Number of context items for this customer: {contexts.length}
         </p>
       </Card>
       <div className="mt-2">
         <DataTable
-          data={mockFiles}
+          data={contexts}
           columns={columns}
           height={572}
           loading={loading}
           error={error}
+          api={api}
         />
       </div>
     </div>

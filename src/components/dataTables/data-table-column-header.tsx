@@ -27,13 +27,13 @@ export function DataTableColumnHeader<TData, TValue>({
   }
 
   return (
-    <div className={cn('flex ml-1 items-center gap-2', className)}>
+    <div className={cn('', className)}>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button
             variant="ghost"
             size="sm"
-            className="data-[state=open]:bg-accent -ml-3 h-8 focus-visible:ring-0 focus-visible:ring-offset-0 focus:outline-none"
+            className="data-[state=open]:bg-accent h-8 focus-visible:ring-0 focus-visible:ring-offset-0 focus:outline-none"
           >
             <span>{title}</span>
             {column.getIsSorted() === 'desc' ? (

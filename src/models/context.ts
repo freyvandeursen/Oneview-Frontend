@@ -8,6 +8,7 @@ export type Context<T> = {
   typeDescription: string | null;
   createdAt: Date;
   lastModified: Date;
+  referenceLink: string | null;
   data: T; // the wrapped object
   labels: Label[] | null;
 };

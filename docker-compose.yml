@@ -9,8 +9,7 @@ services:
   oneview-backend:
     image: ghcr.io/nilshilmarn/oneview-backend:latest
     container_name: oneview-backend
-    platform:
-      linux/amd64
+    platform: linux/amd64
     ports:
       - "8080:8080"
     depends_on:
@@ -29,4 +28,3 @@ services:
 networks:
   vitani_network:
     name: vitani_network
-    external: true

@@ -7,6 +7,15 @@ import { getContextSearchableValue } from '@/utils/contextHelpers';
 import { LabelDisplay } from '../LabelDisplay';
 import { useState } from 'react';
 import { toast } from 'sonner';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '../ui/dropdown-menu';
+import { Button } from '../ui/button';
+import { MoreHorizontal } from 'lucide-react';
 
 const CellDiv = styled.div`
   text-align: left;
@@ -21,7 +30,7 @@ export const columns: ColumnDef<AnyContext>[] = [
   {
     accessorKey: 'name',
     header: ({ column }) => (
-      <div className="w-20">
+      <div className="">
         <DataTableColumnHeader column={column} title="Name" />
       </div>
     ),
@@ -39,7 +48,7 @@ export const columns: ColumnDef<AnyContext>[] = [
   {
     accessorKey: 'type',
     header: ({ column }) => (
-      <div className="w-20">
+      <div className="">
         <DataTableColumnHeader column={column} title="Type" />
       </div>
     ),
@@ -57,7 +66,7 @@ export const columns: ColumnDef<AnyContext>[] = [
   {
     accessorKey: 'typeDescription',
     header: ({ column }) => (
-      <div className="w-20">
+      <div className="">
         <DataTableColumnHeader column={column} title="Type Description" />
       </div>
     ),
@@ -103,7 +112,7 @@ export const columns: ColumnDef<AnyContext>[] = [
     id: 'context',
     accessorFn: (row) => getContextSearchableValue(row),
     header: ({ column }) => (
-      <div className="w-full">
+      <div className="">
         <DataTableColumnHeader column={column} title="Context" />
       </div>
     ),
@@ -114,17 +123,15 @@ export const columns: ColumnDef<AnyContext>[] = [
   {
     accessorKey: 'createdAt',
     header: ({ column }) => (
-      <div className="w-20">
+      <div className="">
         <DataTableColumnHeader column={column} title="Created At" />
       </div>
     ),
     cell: ({ row }) => {
-      const lastModified = row.getValue('createdAt') as Date | undefined | null;
-      return (
-        <div className="text-left truncate">
-          {lastModified ? lastModified.toLocaleDateString() : ''}
-        </div>
-      );
+      const iso = row.original.createdAt;
+      const date = new Date(iso);
+      const createdAt = date.toLocaleDateString();
+      return <div className="truncate">{createdAt}</div>;
     },
   },
 
@@ -132,18 +139,73 @@ export const columns: ColumnDef<AnyContext>[] = [
   {
     accessorKey: 'lastModified',
     header: ({ column }) => (
-      <div className="w-20">
+      <div className="">
         <DataTableColumnHeader column={column} title="Last Modified" />
       </div>
     ),
     cell: ({ row }) => {
-      const lastModified = row.getValue('lastModified') as
-        | Date
-        | undefined
-        | null;
+      const iso = row.original.lastModified;
+      const date = new Date(iso);
+      const lastModified = date.toLocaleDateString();
+      return <div className="text-right truncate">{lastModified}</div>;
+    },
+  },
+  {
+    id: 'actions',
+    header: ({ column }) => (
+      <DataTableColumnHeader column={column} title="Actions" className="" />
+    ),
+    cell: ({ row, table }) => {
+      const context = row.original;
+      const api = table.options.meta?.api;
+
+      const handleClick = (e: React.MouseEvent) => {
+        e.stopPropagation(); // Prevent the row's onClick from firing
+      };
+
       return (
-        <div className="text-left truncate">
-          {lastModified ? lastModified.toLocaleDateString() : ''}
+        <div>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                variant="outline"
+                className="h-8 w-8 p-0 focus-border:transparent"
+                onClick={handleClick}
+                onMouseDown={handleClick}
+              >
+                <MoreHorizontal className="h-4 w-4" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" onClick={handleClick}>
+              {
+                <DropdownMenuItem
+                  disabled={!context.referenceLink}
+                  onClick={async (e) => {
+                    e.stopPropagation();
+                    try {
+                      const response = await api.post(
+                        `/fileserver/files/presigned-url?fileKey=${context.referenceLink}`
+                      );
+                      const url = response.data;
+                      window.location.href = url;
+                    } catch (error) {
+                      toast.error('Failed to download file. Please try again.');
+                    }
+                  }}
+                >
+                  Download file
+                </DropdownMenuItem>
+              }
+              <DropdownMenuSeparator />
+              <DropdownMenuItem
+                onClick={(e) => {
+                  e.stopPropagation();
+                }}
+              >
+                Edit labels
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       );
     },

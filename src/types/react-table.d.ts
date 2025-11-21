@@ -5,5 +5,6 @@ import '@tanstack/react-table';
 declare module '@tanstack/react-table' {
   interface TableMeta<TData extends import('@tanstack/react-table').RowData> {
     onDeleteCustomer?: (customerId: string) => void;
+    api: any;
   }
 }

@@ -38,6 +38,7 @@ interface DataTableProps<TData, TValue> {
   error: string;
   height: number;
   onDeleteCustomer?: (customerId: string) => void | Promise<void>;
+  api: any;
 }
 
 export function DataTable<TData, TValue>({
@@ -46,6 +47,7 @@ export function DataTable<TData, TValue>({
   loading,
   error,
   onDeleteCustomer,
+  api,
 }: DataTableProps<TData, TValue>) {
   const navigate = useNavigate();
   const [sorting, setSorting] = React.useState<SortingState>([]);
@@ -73,6 +75,7 @@ export function DataTable<TData, TValue>({
     onGlobalFilterChange: setGlobalFilter,
     meta: {
       onDeleteCustomer,
+      api,
     },
   });
 
