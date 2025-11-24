@@ -97,10 +97,13 @@ export const columns: ColumnDef<AnyContext>[] = [
           maxWidth={250}
           onUpdateLabel={async (updatedLabel) => {
             const updated = labels.map((l) =>
-              l.id === updatedLabel.id ? updatedLabel : l
+              l.customerId + l.name ===
+              updatedLabel.customerId + updatedLabel.name
+                ? updatedLabel
+                : l
             );
             setLabels(updated);
-            toast.message('Succesfully updated label value');
+            toast.message('Successfully updated label value');
           }}
         />
       );
