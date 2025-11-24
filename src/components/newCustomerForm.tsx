@@ -64,7 +64,7 @@ export function NewCustomerForm() {
         description: `${data.name} (${data.customerId.toUpperCase()})`,
         action: {
           label: 'View',
-          onClick: () => navigate('/customers'),
+          onClick: () => navigate('/'),
         },
         classNames: {
           title: 'text-left',

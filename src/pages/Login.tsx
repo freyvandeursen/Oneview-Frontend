@@ -35,7 +35,7 @@ export default function Login() {
         });
 
         sessionStorage.setItem('token', response.data.token);
-        navigate('/customers');
+        navigate('/');
       } catch (error) {
         const err = error as AxiosError;
 
