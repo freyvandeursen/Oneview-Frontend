@@ -39,32 +39,30 @@ function Customers() {
   }
 
   useEffect(() => {
-    const fetchCustomersWithRetry = async (retries = 3, delay = 1000) => {
-      setLoading(true);
-      setError('');
+    setLoading(true);
+    setError('');
 
-      for (let i = 0; i < retries; i++) {
+    const fetchCustomersWithRetry = async () => {
+      for (let i = 0; i < 3; i++) {
         try {
           const res = await api.get('/customer');
           setCustomers(res.data);
-          return; // success
-        } catch (err: unknown) {
-          if (i === retries - 1) {
-            // last attempt failed
-            if (err instanceof Error) {
-              setError(err.message);
-            } else {
-              setError('Failed to fetch customers after multiple attempts.');
-            }
+          return;
+        } catch (err) {
+          if (i === 2) {
+            setError(
+              err instanceof Error ? err.message : 'Failed to load customers'
+            );
           } else {
-            // wait before retrying
-            await new Promise((resolve) => setTimeout(resolve, delay * 2 ** i));
+            await new Promise((r) => setTimeout(r, 1000 * 2 ** i));
           }
         }
       }
-      setLoading(false);
     };
-    fetchCustomersWithRetry();
+
+    fetchCustomersWithRetry().finally(() => {
+      setLoading(false); // ← Always runs
+    });
   }, [api]);
 
   return (
