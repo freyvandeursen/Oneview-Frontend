@@ -5,9 +5,13 @@ import { useEffect, useState } from 'react';
 import type { Customer } from '@/models/customer';
 import { useApi } from '@/context/ApiContext';
 import { columns } from '@/components/dataTables/all-customers-columns';
+import { Button } from '@/components/ui/button';
+import { useNavigate } from 'react-router-dom';
+import { Plus } from 'lucide-react';
 
 function Customers() {
   const api = useApi();
+  const navigate = useNavigate();
   const [customers, setCustomers] = useState<Customer[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -78,6 +82,18 @@ function Customers() {
           error={error}
           onDeleteCustomer={handleDeleteCustomer}
           api={api}
+          // Create New Customer - Could be extracted to separate component, but KISS for now!
+          extraButton1={
+            <Button
+              variant="outline"
+              size="sm"
+              className="ml-auto hidden h-8 lg:flex"
+              onClick={() => navigate('/newcustomer')}
+            >
+              <Plus />
+              Create New Customer
+            </Button>
+          }
         />
       </CenteredContainer>
     </>

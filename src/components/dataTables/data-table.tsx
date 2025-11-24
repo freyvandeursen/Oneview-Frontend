@@ -39,6 +39,7 @@ interface DataTableProps<TData, TValue> {
   height: number;
   onDeleteCustomer?: (customerId: string) => void | Promise<void>;
   api: any;
+  extraButton1?: React.ReactNode;
 }
 
 export function DataTable<TData, TValue>({
@@ -48,6 +49,7 @@ export function DataTable<TData, TValue>({
   error,
   onDeleteCustomer,
   api,
+  extraButton1,
 }: DataTableProps<TData, TValue>) {
   const navigate = useNavigate();
   const [sorting, setSorting] = React.useState<SortingState>([]);
@@ -83,9 +85,13 @@ export function DataTable<TData, TValue>({
     <Card>
       <CardContent>
         <div className="space-y-4 items-center">
-          <div className="flex items-center pb-1">
+          <div className="flex items-center justify-between pb-4">
             <SearchInput table={table} />
-            <DataTableViewOptions table={table} />
+
+            <div className="flex items-center gap-3 shrink-0">
+              {extraButton1}
+              <DataTableViewOptions table={table} />
+            </div>
           </div>
           {/* We can adjust width as we want, but height 133 fits 10 rows exactly, so that table doesnt scale down when we open a page with less than 10 rows */}
           <div className="overflow-hidden rounded-md border h-133">
