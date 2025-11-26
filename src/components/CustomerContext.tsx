@@ -34,6 +34,8 @@ export function CustomerContext({
           createdAt: ctx.createdAt,
           lastModified: ctx.lastUpdated,
           referenceLink: ctx.referenceLink,
+          customerId: ctx.customerId,
+          contextId: ctx.contextId,
           data: {
             name: ctx.name,
             url: ctx.referenceLink,

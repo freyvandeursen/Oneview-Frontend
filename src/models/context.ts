@@ -11,6 +11,8 @@ export type Context<T> = {
   referenceLink: string | null;
   data: T; // the wrapped object
   labels: Label[] | null;
+  customerId: string;
+  contextId: number;
 };
 
 export type AnyContext = Context<S3File>;

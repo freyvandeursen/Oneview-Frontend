@@ -16,6 +16,7 @@ import {
 } from '../ui/dropdown-menu';
 import { Button } from '../ui/button';
 import { MoreHorizontal } from 'lucide-react';
+import { openLabelsDialog } from '../context-labels/useLabelsDialog';
 
 const CellDiv = styled.div`
   text-align: left;
@@ -202,6 +203,7 @@ export const columns: ColumnDef<AnyContext>[] = [
               <DropdownMenuSeparator />
               <DropdownMenuItem
                 onClick={(e) => {
+                  openLabelsDialog(context);
                   e.stopPropagation();
                 }}
               >

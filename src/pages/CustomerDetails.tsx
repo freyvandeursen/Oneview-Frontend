@@ -7,6 +7,7 @@ import { ModeToggle } from '@/components/ui/mode-toggle';
 import { BackButton } from '@/components/BackButton';
 import { CustomerInfo } from '@/components/CustomerInfo';
 import { CustomerContext } from '@/components/CustomerContext';
+import { ContextLabelsDialog } from '@/components/context-labels/ContextLabelsDialog';
 
 export default function CustomerDetails() {
   const location = useLocation();
@@ -47,6 +48,7 @@ export default function CustomerDetails() {
         <div className="flex w-full gap-4 pt-8 h-full">
           <CustomerInfo customer={customer} />
           <CustomerContext customerId={customerId} />
+          <ContextLabelsDialog />
         </div>
       </CenteredContainer>
     </>
